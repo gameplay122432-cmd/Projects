@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>🎵 Clube da Música</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:
+  linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #312e81
+  );
+
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  overflow-y:auto;
+
+  color:white;
+
+  padding:40px 20px;
+}
+
+.container{
+  width:90%;
+  max-width:1000px;
+  text-align:center;
+}
+
+/* ================================= */
+/* TELAS */
+/* ================================= */
+
+.screen{
+  display:none;
+  animation:fade 0.4s ease;
+}
+
+.active{
+  display:block;
+}
+
+@keyframes fade{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* ================================= */
+/* HERO */
+/* ================================= */
+
+.hero-box{
+
+  position:relative;
+
+  padding:60px 30px;
+
+  border-radius:30px;
+
+  background:
+  rgba(255,255,255,0.06);
+
+  border:
+  1px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(14px);
+
+  overflow:hidden;
+}
+
+.hero-glow{
+
+  position:absolute;
+
+  width:400px;
+  height:400px;
+
+  background:#8b5cf6;
+
+  filter:blur(120px);
+
+  opacity:0.25;
+
+  top:-120px;
+  right:-120px;
+
+  border-radius:50%;
+}
+
+.hero-title{
+
+  position:relative;
+
+  font-size:4rem;
+
+  margin-bottom:20px;
+}
+
+.hero-subtitle{
+
+  position:relative;
+
+  max-width:700px;
+
+  margin:auto;
+
+  line-height:1.8;
+
+  color:#cbd5e1;
+
+  font-size:1.15rem;
+}
+
+.hero-divider{
+
+  width:120px;
+  height:4px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #8b5cf6,
+    #facc15
+  );
+
+  border-radius:999px;
+
+  margin:35px auto;
+}
+
+.section-title{
+
+  font-size:2rem;
+
+  margin-bottom:30px;
+}
+
+/* ================================= */
+/* HOME BUTTONS */
+/* ================================= */
+
+.home-buttons{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(180px,1fr));
+
+  gap:22px;
+}
+
+.main-btn{
+
+  border:none;
+
+  border-radius:24px;
+
+  padding:30px 20px;
+
+  cursor:pointer;
+
+  font-size:1.1rem;
+  font-weight:bold;
+
+  color:white;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border:
+  2px solid rgba(255,255,255,0.08);
+
+  backdrop-filter:blur(10px);
+
+  transition:0.35s;
+
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+}
+
+.main-btn:hover{
+
+  transform:
+  translateY(-5px)
+  scale(1.03);
+
+  background:
+  rgba(139,92,246,0.18);
+
+  border-color:#8b5cf6;
+
+  box-shadow:
+  0 0 25px rgba(139,92,246,0.35);
+}
+
+.main-btn span{
+  font-size:1rem;
+}
+
+/* ================================= */
+/* VOLTAR */
+/* ================================= */
+
+.back-btn{
+
+  background:#1e293b;
+
+  border:none;
+
+  color:white;
+
+  padding:12px 24px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  margin-bottom:30px;
+
+  transition:0.3s;
+}
+
+.back-btn:hover{
+  background:#334155;
+}
+
+/* ================================= */
+/* GRID */
+/* ================================= */
+
+.chords{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(140px,1fr));
+
+  gap:22px;
+
+  margin-top:40px;
+}
+
+/* ================================= */
+/* CARD */
+/* ================================= */
+
+.chord-btn{
+
+  position:relative;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border:
+  2px solid rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(10px);
+
+  border-radius:22px;
+
+  padding:28px 20px;
+
+  cursor:pointer;
+
+  transition:0.35s;
+
+  overflow:hidden;
+}
+
+.chord-btn:hover{
+
+  transform:
+  translateY(-6px)
+  scale(1.03);
+
+  border-color:#8b5cf6;
+
+  background:
+  rgba(139,92,246,0.2);
+
+  box-shadow:
+  0 0 25px rgba(139,92,246,0.35);
+}
+
+.chord-name{
+  font-size:2.2rem;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.chord-sub{
+  color:#cbd5e1;
+  font-size:1rem;
+}
+
+/* ================================= */
+/* OVERLAY */
+/* ================================= */
+
+.overlay{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,0.55);
+
+  backdrop-filter:blur(12px);
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  opacity:0;
+  pointer-events:none;
+
+  transition:0.3s;
+
+  z-index:999;
+
+  padding:20px;
+}
+
+.overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* ================================= */
+/* POPUP */
+/* ================================= */
+
+.popup{
+
+  width:90%;
+  max-width:650px;
+
+  background:
+  rgba(15,23,42,0.96);
+
+  border:
+  2px solid rgba(255,255,255,0.1);
+
+  border-radius:28px;
+
+  padding:28px;
+
+  position:relative;
+
+  animation:popupAnim 0.3s ease;
+
+  box-shadow:
+  0 0 40px rgba(0,0,0,0.5);
+
+  text-align:center;
+}
+
+@keyframes popupAnim{
+
+  from{
+    opacity:0;
+
+    transform:
+    scale(0.85)
+    translateY(20px);
+  }
+
+  to{
+    opacity:1;
+
+    transform:
+    scale(1)
+    translateY(0);
+  }
+
+}
+
+/* ================================= */
+/* FECHAR */
+/* ================================= */
+
+.close-btn{
+
+  position:absolute;
+
+  top:15px;
+  right:15px;
+
+  width:42px;
+  height:42px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#ef4444;
+
+  color:white;
+
+  cursor:pointer;
+
+  font-size:1rem;
+  font-weight:bold;
+
+  transition:0.3s;
+}
+
+.close-btn:hover{
+  transform:scale(1.1);
+}
+
+/* ================================= */
+/* TITULO */
+/* ================================= */
+
+.popup-title{
+  font-size:3rem;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.popup-sub{
+  color:#cbd5e1;
+  margin-bottom:20px;
+}
+
+/* ================================= */
+/* PIANO */
+/* ================================= */
+
+#piano{
+
+  display:flex;
+
+  position:relative;
+
+  justify-content:center;
+
+  margin-top:20px;
+  margin-bottom:25px;
+
+  width:100%;
+  max-width:420px;
+
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.white{
+
+  width:14.2%;
+  height:220px;
+
+  background:white;
+
+  border:2px solid #222;
+
+  border-radius:0 0 10px 10px;
+
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+
+  padding-bottom:10px;
+
+  color:black;
+  font-weight:bold;
+
+  position:relative;
+}
+
+.black{
+
+  width:9%;
+  height:130px;
+
+  background:#111;
+
+  position:absolute;
+
+  z-index:2;
+
+  border-radius:0 0 8px 8px;
+
+  color:white;
+
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+
+  padding-bottom:10px;
+
+  font-size:0.8rem;
+}
+
+.active-key{
+
+  background:#8b5cf6 !important;
+
+  color:white !important;
+
+  box-shadow:
+  0 0 20px #8b5cf6;
+}
+
+/* ================================= */
+/* NOTAS */
+/* ================================= */
+
+.popup-notes{
+  margin-bottom:25px;
+  font-size:1.1rem;
+  color:#e2e8f0;
+}
+
+/* ================================= */
+/* PLAY */
+/* ================================= */
+
+.play-btn{
+
+  width:100%;
+
+  border:none;
+
+  border-radius:18px;
+
+  padding:18px;
+
+  cursor:pointer;
+
+  font-size:1.2rem;
+  font-weight:bold;
+
+  color:#1e293b;
+
+  background:
+  linear-gradient(
+    45deg,
+    #facc15,
+    #fbbf24
+  );
+
+  transition:0.3s;
+}
+
+.play-btn:hover{
+  transform:scale(1.03);
+}
+
+/* ================================= */
+/* MOBILE */
+/* ================================= */
+
+@media(max-width:700px){
+
+  .hero-title{
+    font-size:2.7rem;
+  }
+
+  .hero-subtitle{
+    font-size:1rem;
+  }
+
+  .popup-title{
+    font-size:2.2rem;
+  }
+
+  .white{
+    height:170px;
+    font-size:0.8rem;
+  }
+
+  .black{
+    height:100px;
+    font-size:0.6rem;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="screen active">
+
+<div class="hero-box">
+
+<div class="hero-glow"></div>
+
+<h1 class="hero-title">
+🎵 Clube da Música
+</h1>
+
+<p class="hero-subtitle">
+
+Desenvolva sua musicalidade de forma
+interativa, moderna e divertida.
+
+Aprenda acordes, ritmo, composição
+e prática musical em um só lugar.
+
+</p>
+
+<div class="hero-divider"></div>
+
+<h2 class="section-title">
+Aulas Disponíveis
+</h2>
+
+<div class="home-buttons">
+
+<button
+class="main-btn"
+onclick="openChords()"
+>
+🎹
+<span>Acordes Maiores</span>
+</button>
+
+<button class="main-btn">
+🎸
+<span>Violão</span>
+
+<div class="soon">
+Em Breve...
+</div>
+</button>
+
+<button class="main-btn">
+🥁
+<span>Ritmo</span>
+
+<div class="soon">
+Em Breve...
+</div>
+</button>
+
+<button class="main-btn">
+🎼
+<span>Composição</span>
+
+<div class="soon">
+Em Breve...
+</div>
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ACORDES -->
+<div id="chordsScreen" class="screen">
+
+<button
+class="back-btn"
+onclick="goBack()"
+>
+← Voltar
+</button>
+
+<h2 style="font-size:2.8rem;">
+Acordes Maiores
+</h2>
+
+<div class="chords">
+
+<!-- C -->
+<div
+class="chord-btn"
+
+onclick="
+openPopup(
+'C',
+'Dó',
+'C - E - G',
+['C4','E4','G4']
+)
+"
+>
+
+<div class="chord-name">
+C
+</div>
+
+<div class="chord-sub">
+Dó
+</div>
+
+</div>
+
+<!-- D -->
+<div
+class="chord-btn"
+
+onclick="
+openPopup(
+'D',
+'Ré',
+'D - F# - A',
+['D4','F#4','A4']
+)
+"
+>
+
+<div class="chord-name">
+D
+</div>
+
+<div class="chord-sub">
+Ré
+</div>
+
+</div>
+
+<!-- E -->
+<div
+class="chord-btn"
+
+onclick="
+openPopup(
+'E',
+'Mi',
+'E - G# - B',
+['E4','G#4','B4']
+)
+"
+>
+
+<div class="chord-name">
+E
+</div>
+
+<div class="chord-sub">
+Mi
+</div>
+
+</div>
+
+<!-- F -->
+<div
+class="chord-btn"
+
+onclick="
+openPopup(
+'F',
+'Fá',
+'F - A - C',
+['F4','A4','C5']
+)
+"
+>
+
+<div class="chord-name">
+F
+</div>
+
+<div class="chord-sub">
+Fá
+</div>
+
+</div>
+
+<!-- G -->
+<div
+class="chord-btn"
+
+onclick="
+openPopup(
+'G',
+'Sol',
+'G - B - D',
+['G4','B4','D5']
+)
+"
+>
+
+<div class="chord-name">
+G
+</div>
+
+<div class="chord-sub">
+Sol
+</div>
+
+</div>
+
+<!-- A -->
+<div
+class="chord-btn"
+
+onclick="
+openPopup(
+'A',
+'Lá',
+'A - C# - E',
+['A4','C#5','E5']
+)
+"
+>
+
+<div class="chord-name">
+A
+</div>
+
+<div class="chord-sub">
+Lá
+</div>
+
+</div>
+
+<!-- B -->
+<div
+class="chord-btn"
+
+onclick="
+openPopup(
+'B',
+'Si',
+'B - D# - F#',
+['B4','D#5','F#5']
+)
+"
+>
+
+<div class="chord-name">
+B
+</div>
+
+<div class="chord-sub">
+Si
+</div>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- POPUP -->
+<div id="overlay" class="overlay">
+
+<div class="popup">
+
+<button
+class="close-btn"
+onclick="closePopup()"
+>
+✕
+</button>
+
+<div
+id="popupChord"
+class="popup-title"
+>
+C
+</div>
+
+<div
+id="popupSub"
+class="popup-sub"
+>
+Dó Maior
+</div>
+
+<div id="piano"></div>
+
+<div
+id="popupNotes"
+class="popup-notes"
+>
+C - E - G
+</div>
+
+<button
+class="play-btn"
+onclick="playCurrentChord()"
+>
+▶ Tocar
+</button>
+
+</div>
+</div>
+
+<!-- TONE -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+<script>
+
+const synth =
+new Tone.PolySynth(Tone.Synth)
+.toDestination();
+
+let tocando = false;
+
+let currentChord = [];
+
+/* ================================= */
+/* TELAS */
+/* ================================= */
+
+function openChords(){
+
+document
+.getElementById("home")
+.classList
+.remove("active");
+
+document
+.getElementById("chordsScreen")
+.classList
+.add("active");
+}
+
+function goBack(){
+
+document
+.getElementById("chordsScreen")
+.classList
+.remove("active");
+
+document
+.getElementById("home")
+.classList
+.add("active");
+}
+
+/* ================================= */
+/* POPUP */
+/* ================================= */
+
+function openPopup(
+chord,
+name,
+notesText,
+notes
+){
+
+currentChord = notes;
+
+document
+.getElementById("popupChord")
+.innerText = chord;
+
+document
+.getElementById("popupSub")
+.innerText =
+name + " Maior";
+
+document
+.getElementById("popupNotes")
+.innerText =
+notesText;
+
+document
+.getElementById("overlay")
+.classList
+.add("active");
+
+createPiano(
+notes.map(
+n => n.replace(/[0-9]/g, "")
+)
+);
+
+}
+
+function closePopup(){
+
+document
+.getElementById("overlay")
+.classList
+.remove("active");
+}
+
+/* ================================= */
+/* TOCAR */
+/* ================================= */
+
+function playCurrentChord(){
+playChord(currentChord);
+}
+
+async function playChord(notes){
+
+if(tocando) return;
+
+tocando = true;
+
+await Tone.start();
+
+/* separado */
+
+synth.triggerAttackRelease(
+notes[0],
+"8n"
+);
+
+setTimeout(()=>{
+
+synth.triggerAttackRelease(
+notes[1],
+"8n"
+);
+
+},300);
+
+setTimeout(()=>{
+
+synth.triggerAttackRelease(
+notes[2],
+"8n"
+);
+
+},600);
+
+/* acorde */
+
+setTimeout(()=>{
+
+synth.triggerAttackRelease(
+notes,
+"1n"
+);
+
+},1000);
+
+/* liberar */
+
+setTimeout(()=>{
+
+tocando = false;
+
+},2400);
+
+}
+
+/* ================================= */
+/* PIANO */
+/* ================================= */
+
+function createPiano(activeNotes){
+
+const piano =
+document.getElementById("piano");
+
+piano.innerHTML = "";
+
+const whiteNotes = [
+"C","D","E","F","G","A","B"
+];
+
+const blackNotes = [
+
+{note:"C#", left:"10.7%"},
+{note:"D#", left:"25%"},
+
+{note:"F#", left:"53.5%"},
+{note:"G#", left:"67.8%"},
+{note:"A#", left:"82%"},
+
+];
+
+/* teclas brancas */
+
+whiteNotes.forEach(note=>{
+
+const key =
+document.createElement("div");
+
+key.classList.add("white");
+
+if(activeNotes.includes(note)){
+key.classList.add("active-key");
+}
+
+key.innerText = note;
+
+piano.appendChild(key);
+
+});
+
+/* teclas pretas */
+
+blackNotes.forEach(data=>{
+
+const key =
+document.createElement("div");
+
+key.classList.add("black");
+
+if(activeNotes.includes(data.note)){
+key.classList.add("active-key");
+}
+
+key.innerText = data.note;
+
+key.style.left = data.left;
+
+piano.appendChild(key);
+
+});
+
+}
+
+/* ================================= */
+/* FECHAR FORA */
+/* ================================= */
+
+document
+.getElementById("overlay")
+.addEventListener("click",(e)=>{
+
+if(
+e.target.id === "overlay"
+){
+closePopup();
+}
+
+});
+
+</script>
+
+</body>
+</html>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+/* ================================= */
+/* BODY */
+/* ================================= */
+
+body{
+
+  background:
+  linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #312e81
+  );
+
+  min-height:100vh;
+
+  overflow-y:auto;
+
+  overflow-x:hidden;
+
+  color:white;
+}
+
+/* ================================= */
+/* CONTAINER */
+/* ================================= */
+
+.container{
+
+  width:90%;
+
+  max-width:1100px;
+
+  text-align:center;
+}
+
+/* ================================= */
+/* TELAS */
+/* ================================= */
+
+.screen{
+  display:none;
+  animation:fade 0.4s ease;
+}
+
+.active{
+  display:block;
+}
+
+
+@keyframes fade{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* ================================= */
+/* HOME */
+/* ================================= */
+
+.hero-box{
+
+  position:relative;
+
+  background:
+  rgba(255,255,255,0.06);
+
+  border:
+  1px solid rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:35px;
+
+  padding:60px 40px;
+
+  overflow:hidden;
+
+  box-shadow:
+  0 0 60px rgba(0,0,0,0.35);
+}
+
+/* brilho */
+
+.hero-glow{
+
+  position:absolute;
+
+  width:350px;
+  height:350px;
+
+  background:
+  radial-gradient(
+    rgba(139,92,246,0.45),
+    transparent 70%
+  );
+
+  top:-120px;
+  right:-120px;
+
+  pointer-events:none;
+}
+
+/* titulo */
+
+.hero-title{
+
+  font-size:4.5rem;
+
+  font-weight:900;
+
+  margin-bottom:20px;
+
+  letter-spacing:2px;
+
+  text-shadow:
+  0 0 30px rgba(139,92,246,0.5);
+}
+
+/* subtitulo */
+
+.hero-subtitle{
+
+  max-width:700px;
+
+  margin:auto;
+
+  color:#cbd5e1;
+
+  font-size:1.25rem;
+
+  line-height:1.9;
+
+  margin-bottom:35px;
+}
+
+/* linha */
+
+.hero-divider{
+
+  width:120px;
+  height:4px;
+
+  margin:0 auto 35px auto;
+
+  border-radius:999px;
+
+  background:
+  linear-gradient(
+    90deg,
+    #8b5cf6,
+    #6366f1
+  );
+
+  box-shadow:
+  0 0 20px rgba(139,92,246,0.7);
+}
+
+/* titulo seção */
+
+.section-title{
+
+  font-size:2rem;
+
+  margin-bottom:30px;
+
+  color:white;
+
+  font-weight:bold;
+}
+
+/* grid */
+
+.home-buttons{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+
+  gap:22px;
+}
+
+/* botão */
+
+.main-btn{
+
+  background:
+  linear-gradient(
+    145deg,
+    rgba(139,92,246,0.95),
+    rgba(99,102,241,0.95)
+  );
+
+  border:none;
+
+  border-radius:24px;
+
+  padding:28px 20px;
+
+  color:white;
+
+  font-size:1.2rem;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:0.35s;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:12px;
+
+  min-height:160px;
+
+  box-shadow:
+  0 0 30px rgba(139,92,246,0.35);
+
+  position:relative;
+
+  overflow:hidden;
+}
+
+/* brilho interno */
+
+.main-btn::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:
+  linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.15),
+    transparent
+  );
+
+  transform:translateX(-100%);
+
+  transition:0.6s;
+}
+
+.main-btn:hover::before{
+  transform:translateX(100%);
+}
+
+/* hover */
+
+.main-btn:hover{
+
+  transform:
+  translateY(-8px)
+  scale(1.03);
+
+  box-shadow:
+  0 0 45px rgba(139,92,246,0.7);
+}
+
+/* emoji */
+
+.main-btn{
+  font-size:2rem;
+}
+
+.main-btn span{
+  font-size:1.1rem;
+}
+
+/* ================================= */
+/* VOLTAR */
+/* ================================= */
+
+.back-btn{
+
+  background:#1e293b;
+
+  border:none;
+
+  color:white;
+
+  padding:12px 24px;
+
+  border-radius:12px;
+
+  cursor:pointer;
+
+  margin-bottom:30px;
+
+  transition:0.3s;
+}
+
+.back-btn:hover{
+  background:#334155;
+}
+
+/* ================================= */
+/* GRID ACORDES */
+/* ================================= */
+
+.chords{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(140px,1fr));
+
+  gap:22px;
+
+  margin-top:40px;
+}
+
+/* ================================= */
+/* CARD */
+/* ================================= */
+
+.chord-btn{
+
+  position:relative;
+
+  background:
+  rgba(255,255,255,0.08);
+
+  border:
+  2px solid rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(10px);
+
+  border-radius:22px;
+
+  padding:28px 20px;
+
+  cursor:pointer;
+
+  transition:0.35s;
+
+  overflow:hidden;
+}
+
+.chord-btn:hover{
+
+  transform:
+  translateY(-6px)
+  scale(1.03);
+
+  border-color:#8b5cf6;
+
+  background:
+  rgba(139,92,246,0.2);
+
+  box-shadow:
+  0 0 25px rgba(139,92,246,0.35);
+}
+
+.chord-name{
+  font-size:2.2rem;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.chord-sub{
+  color:#cbd5e1;
+  font-size:1rem;
+}
+
+/* ================================= */
+/* OVERLAY */
+/* ================================= */
+
+.overlay{
+
+  position:fixed;
+
+  inset:0;
+
+  background:rgba(0,0,0,0.55);
+
+  backdrop-filter:blur(12px);
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  opacity:0;
+
+  pointer-events:none;
+
+  transition:0.3s;
+
+  z-index:999;
+}
+
+.overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+/* ================================= */
+/* POPUP */
+/* ================================= */
+
+.popup{
+
+  width:90%;
+
+  max-width:650px;
+
+  background:
+  rgba(15,23,42,0.96);
+
+  border:
+  2px solid rgba(255,255,255,0.1);
+
+  border-radius:28px;
+
+  padding:28px;
+
+  position:relative;
+
+  animation:popupAnim 0.3s ease;
+
+  box-shadow:
+  0 0 40px rgba(0,0,0,0.5);
+
+  text-align:center;
+}
+
+@keyframes popupAnim{
+
+  from{
+    opacity:0;
+
+    transform:
+    scale(0.85)
+    translateY(20px);
+  }
+
+  to{
+    opacity:1;
+
+    transform:
+    scale(1)
+    translateY(0);
+  }
+}
+
+/* ================================= */
+/* FECHAR */
+/* ================================= */
+
+.close-btn{
+
+  position:absolute;
+
+  top:15px;
+  right:15px;
+
+  width:42px;
+  height:42px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:#ef4444;
+
+  color:white;
+
+  cursor:pointer;
+
+  font-size:1rem;
+  font-weight:bold;
+
+  transition:0.3s;
+}
+
+.close-btn:hover{
+  transform:scale(1.1);
+}
+
+/* ================================= */
+/* TITULO */
+/* ================================= */
+
+.popup-title{
+  font-size:3rem;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.popup-sub{
+  color:#cbd5e1;
+  margin-bottom:20px;
+}
+
+/* ================================= */
+/* PIANO */
+/* ================================= */
+
+#piano{
+  
+  width:fit-content;
+  margin-left:auto;
+  margin-right:auto;
+
+  display:flex;
+
+  position:relative;
+
+  justify-content:center;
+
+  margin-top:20px;
+
+  margin-bottom:25px;
+}
+
+.white{
+
+  width:clamp(42px, 8vw, 60px);
+  height:clamp(170px, 30vw, 220px);
+
+  background:white;
+
+  border:2px solid #222;
+
+  border-radius:0 0 10px 10px;
+
+  position:relative;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:flex-end;
+
+  padding-bottom:10px;
+
+  color:black;
+
+  font-weight:bold;
+
+  transition:0.2s;
+}
+
+.black{
+
+  width:clamp(28px, 5vw, 40px);
+  height:clamp(100px, 18vw, 130px);
+
+  background:#111;
+
+  position:absolute;
+
+  z-index:2;
+
+  border-radius:0 0 8px 8px;
+
+  color:white;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:flex-end;
+
+  padding-bottom:10px;
+
+  font-size:0.8rem;
+
+  transition:0.2s;
+}
+
+.active-key{
+
+  background:#8b5cf6 !important;
+
+  color:white !important;
+
+  box-shadow:
+  0 0 20px #8b5cf6;
+}
+
+/* ================================= */
+/* NOTAS */
+/* ================================= */
+
+.popup-notes{
+
+  margin-bottom:25px;
+
+  font-size:1.1rem;
+
+  color:#e2e8f0;
+}
+
+/* ================================= */
+/* PLAY */
+/* ================================= */
+
+.play-btn{
+
+  width:100%;
+
+  border:none;
+
+  border-radius:18px;
+
+  padding:18px;
+
+  cursor:pointer;
+
+  font-size:1.2rem;
+
+  font-weight:bold;
+
+  color:#1e293b;
+
+  background:
+  linear-gradient(
+    45deg,
+    #facc15,
+    #fbbf24
+  );
+
+  transition:0.3s;
+}
+
+.play-btn:hover{
+  transform:scale(1.03);
+}
+
+/* ================================= */
+/* SCROLL */
+/* ================================= */
+
+html{
+  scroll-behavior:smooth;
+}
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+
+  background:
+  linear-gradient(
+    #8b5cf6,
+    #6366f1
+  );
+
+  border-radius:999px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+  background:#a855f7;
+}
+
+/* ================================= */
+/* RESPONSIVO */
+/* ================================= */
+
+@media(max-width:768px){
+
+  .hero-title{
+    font-size:3rem;
+  }
+
+  .hero-subtitle{
+    font-size:1rem;
+  }
+
+  .main-btn{
+    min-height:130px;
+  }
+
+ .white{
+  width:clamp(42px, 8vw, 60px);
+  height:clamp(170px, 30vw, 220px);
+}
+
+.black{
+  width:clamp(28px, 5vw, 40px);
+  height:clamp(100px, 18vw, 130px);
+}
+}
+
+/* ================================= */
+/* SCROLL SUAVE */
+/* ================================= */
+
+html{
+  scroll-behavior:smooth;
+}
+
+/* mobile */
+
+body{
+  -webkit-overflow-scrolling:touch;
+}
+
+/* barra pc */
+
+::-webkit-scrollbar{
+  width:10px;
+}
+
+::-webkit-scrollbar-track{
+  background:#111827;
+}
+
+::-webkit-scrollbar-thumb{
+
+  background:
+  linear-gradient(
+    #8b5cf6,
+    #6366f1
+  );
+
+  border-radius:999px;
+}
+
+.soon{
+
+  margin-top:6px;
+
+  font-size:0.8rem;
+
+  color:#facc15;
+
+  background:
+  rgba(250,204,21,0.12);
+
+  padding:4px 10px;
+
+  border-radius:999px;
+
+  border:
+  1px solid rgba(250,204,21,0.25);
+}
